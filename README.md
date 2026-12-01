@@ -6,4 +6,12 @@ Página de acesso restrito ao plano de implementação dos serviços propostos �
 - Inclui o plano completo e o mapa mental.
 - Para atualizar, substitua `index.html` pela nova versão gerada.
 
+## Diagnóstico SES-TO (pasta `diagnostico/`)
+
+Apresentação interativa do diagnóstico da transição (mapa mental, temas e detalhamento), com acesso por usuário e senha.
+
+- Endereço: `/diagnostico/`
+- Conteúdo cifrado e decifrado apenas no navegador; funciona também em visualizadores sem a API de criptografia do navegador (por exemplo, a pré-visualização do WhatsApp no iPhone).
+- Para atualizar, substitua `diagnostico/index.html` pela nova versão gerada.
+
 Documento técnico preparatório; não representa ato administrativo.
