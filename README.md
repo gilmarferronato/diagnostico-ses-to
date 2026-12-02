@@ -15,3 +15,11 @@ Apresentação interativa do diagnóstico da transição (mapa mental, temas e d
 - Para atualizar, substitua `diagnostico/index.html` pela nova versão gerada.
 
 Documento técnico preparatório; não representa ato administrativo.
+
+## Transição — Secretaria das Cidades (pasta `cidades/`)
+
+Apresentação executiva interativa da transição da Secretaria das Cidades do Tocantins, com acesso por usuário e senha.
+
+- Endereço: `/cidades/`
+- Conteúdo cifrado e decifrado apenas no navegador; registros e anexos ficam no navegador de quem usa (exportar backup em "Dados e backup").
+- Para atualizar, substitua `cidades/index.html` pela nova versão gerada.
