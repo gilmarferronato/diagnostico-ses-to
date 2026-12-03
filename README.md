@@ -21,5 +21,5 @@ Documento técnico preparatório; não representa ato administrativo.
 Apresentação executiva interativa da transição da Secretaria das Cidades do Tocantins, com acesso por usuário e senha.
 
 - Endereço: `/cidades/`
-- Conteúdo cifrado e decifrado apenas no navegador; registros e anexos ficam no navegador de quem usa (exportar backup em "Dados e backup").
+- Conteúdo cifrado e decifrado apenas no navegador; registros e anexos ficam no navegador de quem usa; cópias de segurança só a pedido da coordenação.
 - Para atualizar, substitua `cidades/index.html` pela nova versão gerada.
