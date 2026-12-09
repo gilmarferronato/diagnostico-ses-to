@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Projeto 100 dias v2.0 — estrutura</title>
+<style>
+:root{--nv:#0b1f3a;--tl:#0f6b63;--bg:#f3f5f8;--ln:#d9e0e8;--tx:#13233a;--mu:#4b5d73;--amb:#fbf0dc;--am:#7a4a00}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--tx);background:var(--bg);font-size:16px;line-height:1.5}
+.app{display:grid;grid-template-columns:260px 1fr;min-height:100vh}
+.sb{background:linear-gradient(180deg,var(--nv),#13294b);color:#dfe8f3;padding:20px 14px}
+.sb h1{font-size:19px;margin:4px 10px 2px;color:#fff}.sb .sub{font-size:13px;color:#8fd3c9;margin:0 10px 16px}
+.sb button{display:flex;gap:10px;align-items:center;width:100%;text-align:left;background:none;border:0;color:#dfe8f3;padding:9px 10px;border-radius:10px;font-size:15px;cursor:pointer}
+.sb button .n{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:6px;background:#ffffff1f;font-size:12px}
+.sb button.on{background:#fff;color:var(--nv);font-weight:600}.sb button.on .n{background:var(--tl);color:#fff}
+main{padding:22px clamp(14px,3vw,36px);max-width:1100px}
+.top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:16px}
+.menu{display:none}.seg{display:inline-flex;border:1px solid var(--ln);border-radius:10px;overflow:hidden;background:#fff}
+.seg button,.menu{border:0;background:#fff;padding:9px 14px;font-size:14px;cursor:pointer;color:var(--mu)}.seg button.on{background:var(--tl);color:#fff;font-weight:600}
+.menu{border:1px solid var(--ln);border-radius:10px;color:var(--tx)}
+.aviso{background:#fff;border:2px solid #b42318;border-radius:14px;padding:14px 18px;margin-bottom:14px}.aviso b{color:#b42318}
+.prep{display:flex;gap:14px;align-items:center;background:var(--amb);border:1px solid #f0d9a8;color:var(--am);border-radius:14px;padding:12px 16px;margin-bottom:16px}
+.prep>b{font-size:22px;white-space:nowrap;flex:0 0 auto}
+.card{background:#fff;border:1px solid var(--ln);border-radius:14px;padding:18px 20px;margin-bottom:14px}
+.card h2{margin:0 0 6px;font-size:22px}.card p{margin:6px 0;color:var(--mu)}
+.rest{display:inline-block;margin-top:8px;padding:4px 10px;border-radius:999px;background:#eef2f6;color:var(--mu);font-size:13px;font-weight:600}
+.tl{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin-top:10px}
+.tl div{background:#f6f8fb;border:1px solid var(--ln);border-radius:10px;padding:10px;text-align:center}.tl b{display:block;font-size:18px;color:var(--tl)}.tl span{font-size:13px;color:var(--mu)}
+.tl div.hoje{outline:2px solid var(--tl)}
+@media(max-width:860px){.app{grid-template-columns:1fr}.sb{position:fixed;inset:0 30% 0 0;z-index:5;transform:translateX(-105%);transition:transform .2s}.sb.open{transform:none}.menu{display:inline-block}.tl{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sb" id="sb" aria-label="Menu"><h1>Projeto 100 dias</h1><p class="sub">Estrutura da v2.0 · versão pública</p><nav id="nav"></nav></aside>
+<main>
+<div class="top"><button class="menu" id="mn" type="button">☰ Menu</button>
+<div class="seg" role="group" aria-label="Visão"><button data-v="gov" class="on" type="button">Governador</button><button data-v="sec" type="button">Secretário</button><button data-v="eq" type="button">Equipes</button></div></div>
+<div class="aviso" role="note"><b>Versão parcial, sem dados.</b> Esta página mostra apenas a estrutura e o calendário da apresentação. Ações, valores, decisões, evidências, mapa e situação das unidades estão somente na versão privada da equipe de transição. Esta página não está protegida por senha: pode ser aberta por quem tiver o endereço.</div>
+<div class="prep" id="prep" role="status"></div>
+<div id="v"></div>
+</main>
+</div>
+<script>
+const M=[["D1","2027-01-06"],["D7","2027-01-12"],["D15","2027-01-20"],["D30","2027-02-04"],["D60","2027-03-06"],["D90","2027-04-05"],["D100","2027-04-15"]];
+const S=[["resumo","Resumo executivo","Visão geral do plano, compromissos e decisões principais."],
+["situacao","Situação recebida","Ponto de partida de cada programa, com data, fonte e lacunas da documentação."],
+["compromissos","Compromissos","Compromissos e programas, cada um com objetivo, ações, entregas e indicadores."],
+["cronograma","Cronograma","Ações distribuídas pelos marcos dos 100 dias, com filtros por eixo, unidade e responsável."],
+["regional","Impacto regional","Intervenções previstas por cidade e unidade."],
+["invest","Investimentos e economia","Simulador de cenários com investimento, custeio e fontes, separando custo documentado de valor preliminar."],
+["decisoes","Decisões do governador","Decisões necessárias, alternativas, recomendação e efeito de adiamento."],
+["resultados","Resultados","Indicadores com meta e realizado; o realizado só é preenchido a partir do D1."],
+["riscos","Riscos","Riscos do diagnóstico ligados às ações que os tratam."],
+["evidencias","Evidências","Documentos que sustentam cada ação."]];
+const VD={gov:"A visão Governador mostra compromissos, indicadores e decisões, sem tabelas operacionais.",
+sec:"A visão Secretário acrescenta alertas de prazo, responsáveis, orçamento e entraves.",
+eq:"A visão Equipes mostra o detalhe de cada ação: dependências, cronograma e comprovação."};
+let sec="resumo",vw="gov";
+const fmt=d=>d.split("-").reverse().slice(0,2).join("/");
+const dias=Math.ceil((new Date(M[0][1]+"T00:00:00-03:00")-new Date())/864e5);
+document.getElementById("prep").innerHTML=dias>0?`<b>${dias} ${dias===1?"dia":"dias"}</b><span><b style="font-size:15px">Fase de preparação.</b> O D1 é 06/01/2027.</span>`:`<span>Período do plano: 06/01 a 15/04/2027.</span>`;
+function render(){
+ document.getElementById("nav").innerHTML=S.map((s,i)=>`<button type="button" data-go="${s[0]}" class="${s[0]===sec?"on":""}" ${s[0]===sec?'aria-current="page"':""}><span class="n">${i+1}</span>${s[1]}</button>`).join("");
+ const s=S.find(x=>x[0]===sec);let h=`<div class="card"><h2>${s[1]}</h2><p>${s[2]}</p><p>${VD[vw]}</p><span class="rest">Conteúdo disponível apenas na versão privada</span></div>`;
+ if(sec==="cronograma"||sec==="resumo"){const hoje=new Date().toISOString().slice(0,10);
+  h+=`<div class="card"><h2>Marcos dos 100 dias</h2><p>06/01 a 15/04/2027.</p><div class="tl">${M.map(m=>`<div class="${m[1]===hoje?"hoje":""}"><b>${m[0]}</b><span>${fmt(m[1])}/2027</span></div>`).join("")}</div></div>`}
+ document.getElementById("v").innerHTML=h;
+ document.querySelectorAll(".seg button").forEach(b=>b.classList.toggle("on",b.dataset.v===vw));
+}
+document.addEventListener("click",e=>{const g=e.target.closest("[data-go]"),v=e.target.closest("[data-v]");
+ if(g){sec=g.dataset.go;document.getElementById("sb").classList.remove("open");render();scrollTo(0,0)}
+ else if(v){vw=v.dataset.v;render()}
+ else if(e.target.id==="mn")document.getElementById("sb").classList.toggle("open")});
+render();
+</script>
+</body>
+</html>
